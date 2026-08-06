@@ -228,7 +228,7 @@ generate-bindings:
 [working-directory: 'app']
 [windows]
 generate-icons:
-  wails3 generate icons -input build/appicon.png -windowsfilename build/windows/icons.ico -macfilename ""
+  wails3 generate icons -input build/appicon.png -windowsfilename build/windows/icon.ico -macfilename ""
 
 [group: 'build']
 [working-directory: 'app']
