@@ -1,4 +1,6 @@
 set shell := ["nu", "-c"]
+set script-interpreter := ["nu"]
+
 goos := `go env GOOS`
 goarch := `go env GOARCH`
 extension := if goos == "windows" {
@@ -78,8 +80,8 @@ setup-web:
 
 [group: 'web']
 [working-directory: 'ui']
+[script]
 copy-monaco:
-  #!nu
   let src = ("node_modules/monaco-editor/min/vs" | path expand)
   let dst = ("public/monaco-editor/min/vs" | path expand)
   # Monaco files have hashed names that change across versions; clean first to avoid stale assets accumulating
@@ -124,8 +126,8 @@ test:
   go test -v ./...
 
 [group: 'build']
+[script]
 check-version version:
-  #!nu
   if "{{version}}" not-like '^v?\d+\.\d+\.\d+$' {
     print $"(ansi red)invalid version: {{version}}, expected a version like 0.5.0 or v0.5.0(ansi reset)"
     exit 1
@@ -136,8 +138,8 @@ set-version version=version: (check-version version)
   "{{version}}" | str replace -r '^v' '' | just sync-version $in
 
 [group: 'build']
+[script]
 bump-version version: (check-version version)
-  #!nu
   let status = (git status --porcelain --untracked-files=no)
   if ($status | is-not-empty) {
     print $"(ansi red)working tree is not clean, please commit or stash changes first(ansi reset)"
@@ -158,8 +160,8 @@ bump-version version: (check-version version)
   print $"(ansi green)✓ Bumped to ($ver)(ansi reset)"
 
 [group: 'build']
+[script]
 sync-version version=version:
-  #!nu
   open justfile
   | str replace -r 'version := "\d+\.\d+\.\d+"' 'version := "{{version}}"'
   | save -f justfile
@@ -294,8 +296,8 @@ package-cli: build-cli
 [group: 'package']
 [working-directory: 'app/build/windows']
 [windows]
+[script]
 iscc:
-  #!nu
   let inno = (
     ["C:\\Program Files\\Inno Setup 7", $"($env.LOCALAPPDATA)\\Programs\\Inno Setup 7"]
     | where {|p| $p | path exists }
@@ -322,8 +324,8 @@ iscc:
 [windows]
 package-app: build-wails-prod upx-app iscc
 
+[script]
 doctor:
-  #!nu
   let inno = (
     ["C:\\Program Files\\Inno Setup 7", $"($env.LOCALAPPDATA)\\Programs\\Inno Setup 7"]
     | where {|p| $p | path exists }
