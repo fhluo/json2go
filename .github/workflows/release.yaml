@@ -4,6 +4,10 @@ on:
   push:
     tags: ["v*.*.*"]
 
+defaults:
+  run:
+    shell: nu {0}
+
 jobs:
   release:
     runs-on: windows-latest
