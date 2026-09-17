@@ -1,5 +1,6 @@
 set shell := ["nu", "-c"]
 set script-interpreter := ["nu"]
+set default-list := true
 
 goos := `go env GOOS`
 goarch := `go env GOARCH`
@@ -17,9 +18,6 @@ ci := if env("GITHUB_ACTIONS", "false") == "true" {
 } else {
   "false"
 }
-
-default:
-  @just --list
 
 [group: 'setup']
 setup: setup-wails setup-web
