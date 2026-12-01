@@ -192,7 +192,7 @@ sync-version version=version:
   | save -f app/build/windows/json2go.iss
 
 [group: 'build']
-build: build-cli build-wails
+build: build-cli
 
 [group: 'build']
 build-release *args: build-cli build-wails-prod
