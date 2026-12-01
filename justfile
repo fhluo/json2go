@@ -23,7 +23,7 @@ ci := if env("GITHUB_ACTIONS", "false") == "true" {
 }
 
 [group: 'setup']
-setup: setup-wails setup-web
+setup:
 
 [group: 'setup']
 setup-wails:
