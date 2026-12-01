@@ -1,6 +1,8 @@
 package services
 
 import (
+	"context"
+	"log/slog"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -21,10 +23,16 @@ func ClipboardService() application.Service {
 }
 
 func (c *Clipboard) Write(text string) {
-	clipboard.Write(clipboard.FmtText, unsafe.Slice(unsafe.StringData(text), len(text)))
+	if _, err := clipboard.Write(context.Background(), clipboard.FmtText, unsafe.Slice(unsafe.StringData(text), len(text))); err != nil {
+		slog.Error("write clipboard", "err", err)
+	}
 }
 
 func (c *Clipboard) Read() string {
-	data := clipboard.Read(clipboard.FmtText)
+	data, err := clipboard.Read(context.Background(), clipboard.FmtText)
+	if err != nil {
+		slog.Error("read clipboard", "err", err)
+		return ""
+	}
 	return unsafe.String(unsafe.SliceData(data), len(data))
 }
